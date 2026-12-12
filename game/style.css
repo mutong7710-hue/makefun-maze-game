@@ -1,0 +1,498 @@
+/* Lantern Deep — dark teal and amber lantern palette, built for legibility.
+   Design size is roughly 1180x760: board left, HUD + minimap right. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 520px at 28% 18%, rgba(255, 184, 77, 0.13), rgba(255, 184, 77, 0) 60%),
+    radial-gradient(760px 560px at 86% 90%, rgba(45, 255, 196, 0.08), rgba(45, 255, 196, 0) 60%),
+    #061416;
+  color: #eef7f2;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.page {
+  width: min(1180px, 100vw);
+  margin: 0 auto;
+  padding: 14px 18px 10px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  flex-wrap: wrap;
+  padding: 2px 2px 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-lantern {
+  color: #ffb84d;
+  font-size: 34px;
+  text-shadow: 0 0 18px rgba(255, 184, 77, 0.95);
+}
+
+h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ffe9b8;
+  text-shadow: 0 0 24px rgba(255, 184, 77, 0.45);
+}
+
+.level-name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #2dffc4;
+}
+
+.tagline {
+  margin: 0 0 0 auto;
+  font-size: 15px;
+  font-weight: 700;
+  color: #b9d8cf;
+}
+
+.layout {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.board-wrap {
+  position: relative;
+  flex: 0 0 640px;
+  width: 640px;
+  height: 640px;
+}
+
+#board {
+  display: block;
+  width: 640px;
+  height: 640px;
+  border-radius: 14px;
+  border: 3px solid #2b6b66;
+  box-shadow: 0 0 0 4px rgba(6, 24, 24, 0.9), 0 18px 44px rgba(0, 0, 0, 0.55),
+    0 0 42px rgba(255, 184, 77, 0.14);
+  background: #050d0f;
+  cursor: pointer;
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%) translateY(8px);
+  margin: 0;
+  max-width: 92%;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 210, 122, 0.85);
+  background: rgba(8, 28, 28, 0.94);
+  color: #ffe9b8;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.message.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(3, 14, 15, 0.62);
+  backdrop-filter: blur(2px);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(520px, 88%);
+  padding: 28px 34px 30px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 210, 122, 0.65);
+  background: rgba(7, 30, 30, 0.96);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 44px rgba(255, 184, 77, 0.18);
+  text-align: center;
+}
+
+.panel-kicker {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #2dffc4;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffe9b8;
+}
+
+.panel-text {
+  margin: 0 0 16px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #d9ede4;
+}
+
+.amber { color: #ffb84d; }
+.cyan { color: #2dffc4; }
+.pink { color: #ff7aa8; }
+
+.howto {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 15.5px;
+  line-height: 1.9;
+  color: #b9d8cf;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: 1px solid #4d8a82;
+  border-bottom-width: 3px;
+  background: #123a3a;
+  color: #ffe9b8;
+  font-family: inherit;
+  font-size: 0.92em;
+  font-weight: 800;
+}
+
+.big-button {
+  display: block;
+  width: 100%;
+  padding: 15px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffd27a, #ffb84d);
+  color: #3a2403;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 184, 77, 0.4);
+}
+
+.big-button:hover {
+  filter: brightness(1.07);
+}
+
+.ghost-button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 24px;
+  border-radius: 12px;
+  border: 2px solid #2b6b66;
+  background: transparent;
+  color: #b9d8cf;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.best-score {
+  margin: 14px 0 0;
+  min-height: 20px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #2dffc4;
+}
+
+.stars {
+  margin: 2px 0 16px;
+  font-size: 54px;
+  line-height: 1;
+}
+
+.star {
+  color: #2c4a46;
+}
+
+.star.lit {
+  color: #ffd27a;
+  text-shadow: 0 0 22px rgba(255, 184, 77, 0.95);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+
+.stat-grid div {
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: #0d2b2b;
+  border: 1px solid #2b6b66;
+}
+
+.stat-grid span {
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #8fc4b8;
+}
+
+.stat-grid strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.sidebar {
+  flex: 1 1 auto;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hud-card {
+  padding: 9px 14px 11px;
+  border-radius: 12px;
+  border: 2px solid #2b6b66;
+  background: rgba(10, 36, 36, 0.92);
+}
+
+.hud-wide {
+  grid-column: span 1;
+}
+
+.hud-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: #8fc4b8;
+}
+
+.hud-value {
+  display: block;
+  margin-top: 2px;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-time-card .hud-value {
+  color: #ffd27a;
+}
+
+.hud-shards {
+  font-size: 30px;
+}
+
+.shard-icon {
+  color: #33554f;
+}
+
+.shard-icon.got {
+  color: #ffb84d;
+  text-shadow: 0 0 14px rgba(255, 184, 77, 0.95);
+}
+
+.shard-count {
+  color: #ffe9b8;
+}
+
+.hud-hearts {
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+.heart.full {
+  color: #ff5d73;
+  text-shadow: 0 0 14px rgba(255, 61, 90, 0.8);
+}
+
+.heart.empty {
+  color: #33554f;
+}
+
+.map-card {
+  padding: 12px 14px 10px;
+  border-radius: 12px;
+  border: 2px solid #2b6b66;
+  background: rgba(10, 36, 36, 0.92);
+  text-align: center;
+}
+
+.map-label {
+  margin: 0 0 9px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: #ffe9b8;
+}
+
+#minimap {
+  display: block;
+  width: 280px;
+  height: 280px;
+  margin: 0 auto;
+  border-radius: 8px;
+  border: 2px solid #1d4a46;
+  background: #071619;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 10px 0 2px;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #d9ede4;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.55);
+}
+
+.dot-you { background: #ffffff; box-shadow: 0 0 0 2px #ffb84d; }
+.dot-exit { background: #2dffc4; }
+.dot-shard { background: #ffb84d; border-radius: 3px; transform: rotate(45deg); }
+.dot-guard { background: #ff3d7e; }
+
+.controls-card {
+  padding: 11px 14px 13px;
+  border-radius: 12px;
+  border: 2px solid #2b6b66;
+  background: rgba(10, 36, 36, 0.92);
+}
+
+.controls-title {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: #8fc4b8;
+}
+
+.controls {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.75;
+  color: #d9ede4;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 11px;
+  flex-wrap: wrap;
+}
+
+.button-row button {
+  flex: 1 1 auto;
+  padding: 9px 6px;
+  border-radius: 9px;
+  border: 2px solid #2b6b66;
+  background: #123a3a;
+  color: #ffe9b8;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.button-row button:hover {
+  background: #18504c;
+}
+
+.footer {
+  padding: 10px 2px 0;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7fa89d;
+}
+
+@media (max-width: 1060px) {
+  .layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sidebar {
+    width: min(640px, 94vw);
+  }
+}
+
+@media (max-width: 680px) {
+  .board-wrap,
+  #board {
+    width: 94vw;
+    height: 94vw;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}

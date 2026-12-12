@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — a maze of lantern light</title>
+<meta name="description" content="Carry your lantern through eight dark mazes, gather three lantern shards in each, dodge the wraith guards, and escape through the glowing exit portal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-lantern" aria-hidden="true">&#9670;</span>
+      <h1>LANTERN DEEP</h1>
+    </div>
+    <p id="level-name" class="level-name">LEVEL 1 / 8</p>
+    <p class="tagline">Find 3 shards &middot; unseal the EXIT &middot; dodge the wraiths</p>
+  </header>
+
+  <section class="layout">
+    <div class="board-wrap">
+      <canvas id="board" width="640" height="640" aria-label="Maze board"></canvas>
+      <p id="message" class="message" role="status"></p>
+
+      <div id="title-overlay" class="overlay">
+        <div class="panel">
+          <p class="panel-kicker">A MAZE OF LANTERN LIGHT</p>
+          <h2>LANTERN DEEP</h2>
+          <p class="panel-text">
+            Eight dark mazes. One small lantern. In every maze, three
+            <strong class="amber">lantern shards &#9670;</strong> hide in dead ends —
+            gather all three to unseal the
+            <strong class="cyan">EXIT portal</strong>, then escape before the
+            <strong class="pink">wraith guards</strong> catch you.
+          </p>
+          <ul class="howto">
+            <li><kbd>WASD</kbd> / <kbd>&larr;&uarr;&darr;&rarr;</kbd> move (hold to run) — or click a cell to walk there</li>
+            <li><kbd>H</kbd> hint trail (+5s) &middot; <kbd>P</kbd> pause &middot; <kbd>R</kbd> restart &middot; <kbd>M</kbd> mute</li>
+            <li>Your map fills in as you explore. Beat par for three stars.</li>
+          </ul>
+          <button id="play-button" class="big-button" type="button">&#9654; PLAY</button>
+          <p id="best-score" class="best-score"></p>
+        </div>
+      </div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel">
+          <h2>PAUSED</h2>
+          <p class="panel-text">The lantern waits, patient as ever.</p>
+          <button id="resume-button" class="big-button" type="button">RESUME</button>
+          <button id="pause-restart-button" class="ghost-button" type="button">RESTART LEVEL</button>
+        </div>
+      </div>
+
+      <div id="complete-overlay" class="overlay hidden">
+        <div class="panel">
+          <p class="panel-kicker">THE PORTAL HUMS BEHIND YOU</p>
+          <h2 id="complete-title">LEVEL COMPLETE!</h2>
+          <p id="complete-stars" class="stars"></p>
+          <div id="complete-stats" class="stat-grid"></div>
+          <button id="next-button" class="big-button" type="button">NEXT LEVEL</button>
+        </div>
+      </div>
+
+      <div id="over-overlay" class="overlay hidden">
+        <div class="panel">
+          <p class="panel-kicker">THE DARK CLOSES IN</p>
+          <h2>LANTERN SNUFFED OUT</h2>
+          <p class="panel-text">The wraiths got you this time. Relight and try again.</p>
+          <div id="over-stats" class="stat-grid"></div>
+          <button id="retry-button" class="big-button" type="button">TRY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="hud-grid">
+        <div class="hud-card hud-time-card">
+          <span class="hud-label">TIME</span>
+          <strong id="hud-time" class="hud-value">00:00.0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">STEPS</span>
+          <strong id="hud-steps" class="hud-value">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">PAR</span>
+          <strong id="hud-par" class="hud-value">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">SCORE</span>
+          <strong id="hud-score" class="hud-value">0</strong>
+        </div>
+        <div class="hud-card hud-wide">
+          <span class="hud-label">LANTERN SHARDS</span>
+          <strong id="hud-shards" class="hud-value hud-shards"></strong>
+        </div>
+        <div class="hud-card hud-wide">
+          <span class="hud-label">HEARTS</span>
+          <strong id="hud-hearts" class="hud-value hud-hearts"></strong>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <p id="map-label" class="map-label">MAP — fills as you explore</p>
+        <canvas id="minimap" width="280" height="280" aria-label="Minimap"></canvas>
+        <ul class="legend">
+          <li><span class="dot dot-you"></span>You</li>
+          <li><span class="dot dot-exit"></span>Exit portal</li>
+          <li><span class="dot dot-shard"></span>Shard</li>
+          <li><span class="dot dot-guard"></span>Guard</li>
+        </ul>
+      </div>
+
+      <div class="controls-card">
+        <p class="controls-title">CONTROLS</p>
+        <ul class="controls">
+          <li><kbd>WASD</kbd>/<kbd>Arrows</kbd> move &middot; click to walk</li>
+          <li><kbd>H</kbd> hint (+5s) &middot; <kbd>P</kbd> pause &middot; <kbd>R</kbd> restart</li>
+          <li><kbd>M</kbd> mute &middot; arrow points to your goal</li>
+        </ul>
+        <div class="button-row">
+          <button id="hint-button" type="button">HINT</button>
+          <button id="pause-button" type="button">PAUSE</button>
+          <button id="restart-button" type="button">RESTART</button>
+          <button id="mute-button" type="button"><span id="hud-mute">SOUND ON (M)</span></button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <footer class="footer">
+    <p>Eight levels, growing mazes, hungrier wraiths. Gather 3 shards, unseal the EXIT, beat par.</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
